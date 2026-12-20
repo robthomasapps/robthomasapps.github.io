@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A duel is waiting · Point B</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Play the same five and see how you did.">
+<meta name="theme-color" content="#FBF5E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1614" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Point B">
+<meta property="og:title" content="A duel is waiting on Point B">
+<meta property="og:description" content="Play the same five and see how you did.">
+<meta property="og:image" content="https://robthomasapps.github.io/point-b/assets/point-b-icon-1024.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="The Point B app icon">
+<link rel="icon" href="/point-b/assets/point-b-icon-1024.png">
+<link rel="apple-touch-icon" href="/point-b/assets/point-b-icon-1024.png">
+<link rel="preload" href="/point-b/assets/Besley-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/point-b/assets/Jost-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"Besley";src:url("/point-b/assets/Besley-Variable.ttf") format("truetype");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Jost";src:url("/point-b/assets/Jost-Variable.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
+:root{
+  color-scheme:light dark;
+  --paper:#FBF5E8;--ink:#172421;--card:#FBF7F0;--border-card:#D8CBB3;--border-chip:#C9BB9F;
+  --text-soft:#4C5250;--text-muted:#6A655B;--teal:#1D6B73;--tangerine-text:#A9471A;
+  --olive:#6E7F2F;--mustard:#F6BF36;--tangerine:#D9652B;--on-mustard:#172421;--ivory:#FBF5E8;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#0D1614;--ink:#F4EDDD;--card:#18241F;--border-card:#33433D;--border-chip:#485850;
+  --text-soft:#CBC4B4;--text-muted:#9F998C;--teal:#63B5B8;--tangerine-text:#F2A27A;
+  --olive:#98AA4C;--tangerine:#EC8A52;
+}}
+*{box-sizing:border-box}
+html{background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Jost",-apple-system,"Helvetica Neue",sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
+/* The app's own paper speckle (data-pipeline/paper-grain.mjs), laid over everything as the app lays it: by day it darkens the paper, by night a pale one is added. */
+body::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;background:url("/point-b/assets/paper-grain.png") 0 0/240px 240px;opacity:.45;mix-blend-mode:multiply}
+@media (prefers-color-scheme:dark){body::after{background-image:url("/point-b/assets/paper-grain-night.png");opacity:.5;mix-blend-mode:plus-lighter}}
+main{max-width:440px;margin:0 auto;padding:40px 20px 64px}
+.logo{display:inline-block;line-height:0}
+.logo img{display:block;height:34px;width:auto}
+@media (prefers-color-scheme:dark){.logo{background:var(--ivory);padding:10px 13px;border-radius:19px}}
+.label{margin:0;font:600 11px/1.3 "Jost",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted)}
+.eyebrow{margin-top:32px}
+h1{margin:16px 0 0;font:400 36px/1.2 "Besley",Georgia,serif;font-style:normal;letter-spacing:0;overflow-wrap:anywhere}
+h1 span{display:block}
+.body{max-width:352px;margin:12px 0 0;font-size:15px;line-height:1.42;color:var(--text-soft);overflow-wrap:anywhere}
+.card{margin-top:18px;background:var(--card);border:1.5px solid var(--border-card);border-radius:26px;padding:24px 20px 23px;display:grid;grid-template-columns:fit-content(calc(100% - 116px)) auto;justify-content:start;column-gap:10px;row-gap:14px;align-items:center}
+.card[hidden]{display:none}
+.card.pending{visibility:hidden}
+.row{display:contents}
+.who{min-width:92px;overflow:hidden;display:flex;gap:.28em;font:600 16px/1.2 "Jost",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.who .n{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.who.them{color:var(--tangerine-text)}.who.you{color:var(--teal)}
+.blocks{display:flex;gap:4px;flex:none}
+.blocks i{display:block;width:18px;height:18px;border-radius:4px}
+.blocks.empty i{border:1.5px solid var(--border-chip)}
+.b2{background:var(--olive)}.b1{background:var(--mustard)}.b0{background:var(--tangerine)}
+.button{margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:8px;height:60px;padding:0 7px 0 24px;border-radius:30px;background:var(--mustard);color:var(--on-mustard);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.button:active{transform:scale(.98)}
+.button:focus-visible,.open:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.button .t{display:block;font:600 17px/1.2 "Jost",sans-serif}
+.button .s{display:block;margin-top:2px;font:400 12px/1.2 "Jost",sans-serif;color:rgba(23,36,33,.74)}
+.puck{flex:none;width:46px;height:46px;border-radius:50%;background:var(--on-mustard);display:grid;place-items:center}
+.puck svg{width:20px;height:20px}
+.code-label{margin-top:34px}
+.code{margin:6px 0 0;font:400 44px/1.15 "Besley",Georgia,serif;letter-spacing:.16em;color:var(--ink);white-space:nowrap}
+.code-note{margin:11px 0 0;font-size:14px;line-height:1.42;color:var(--text-soft)}
+.already{margin:19px 0 0;font-size:14px;line-height:1.42;color:var(--text-soft)}
+.already .q{margin-right:12px}
+.open{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;white-space:nowrap}
+@media (min-width:600px){main{padding-top:72px}}
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="/point-b/"><img src="/point-b/assets/point-b-horizontal.png" alt="Point B" width="120" height="34"></a>
+
+  <p class="label eyebrow" id="eyebrow">Live duel</p>
+  <h1 id="title"><span id="title1">A duel is waiting.</span><span>Your turn.</span></h1>
+  <p class="body" id="body">The same five places, whenever you like. Pin each one on the map, then see how you did.</p>
+
+  <div class="card" id="card" hidden role="img" aria-label="">
+    <div class="row"><span class="who them"><span class="n" id="them-name"></span><span id="them-total"></span></span><span class="blocks" id="them-blocks"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="row"><span class="who you"><span class="n">You</span></span><span class="blocks empty"><i></i><i></i><i></i><i></i><i></i></span></div>
+  </div>
+
+  <a class="button" href="https://apps.apple.com/app/id6848500197">
+    <span><span class="t">Get Point B</span><span class="s">Free on the App Store</span></span>
+    <span class="puck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#F6BF36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+
+  <section id="code-section" hidden>
+    <p class="label code-label">Then type this code in the app</p>
+    <p class="code" id="code" role="text"></p>
+    <p class="code-note">In the app, tap Us, then “Have a code?” Your duel is waiting behind it.</p>
+    <p class="already" id="already"><span class="q">Already have Point B?</span> <a class="open" id="open" href="pointb://">Open the duel</a></p>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var FIRESTORE = "https://firestore.googleapis.com/v1/projects/point-b-prod-f5e52/databases/(default)/documents/duelShares/";
+  var API_KEY = "AIzaSyBIheYZAcFgtxBguyw0eXcDrOUacRUIoJY";
+  var ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  var KINDS = { flags: ["Five flags", "The same five flags, whenever you like. Pin each country on the map, then see how you did against "],
+                cities: ["Five cities", "The same five cities, whenever you like. Pin each one on the map, then see how you did against "],
+                countries: ["Five countries", "The same five countries, whenever you like. Pin each one on the map, then see how you did against "] };
+  var $ = function (id) { return document.getElementById(id); };
+
+  var code = "";
+  var raw = (location.search || "").replace(/^\?/, "").toUpperCase();
+  for (var i = 0; i < raw.length && code.length < 6; i++) if (ALPHABET.indexOf(raw[i]) >= 0) code += raw[i];
+  if (code.length < 6) code = "";
+
+  if (!code) return;
+  $("code").textContent = code;
+  $("code").setAttribute("aria-label", "Code: " + code.split("").join(" "));
+  $("open").href = "pointb://d/" + code;
+  $("code-section").hidden = false;
+
+  // Hold the card's room while the summary is on its way, so the page does not jump when it arrives.
+  var card = $("card");
+  card.hidden = false; card.classList.add("pending"); card.setAttribute("aria-hidden", "true");
+
+  function fallback() { card.hidden = true; card.classList.remove("pending"); }
+
+  function str(f, k) { return f[k] && typeof f[k].stringValue === "string" ? f[k].stringValue : null; }
+  function int(f, k) {
+    var v = f[k]; if (!v) return null;
+    var n = v.integerValue !== undefined ? Number(v.integerValue) : (v.doubleValue !== undefined ? Number(v.doubleValue) : NaN);
+    return isFinite(n) ? Math.round(n) : null;
+  }
+  function cleanName(s) {
+    if (!s) return "";
+    s = s.replace(/[\u0000-\u001F\u007F-\u009F​-‏‪-‮⁦-⁩]/g, "").replace(/\s+/g, " ").trim();
+    var chars = Array.from(s);
+    return chars.length > 16 ? chars.slice(0, 16).join("").trim() + "…" : s;
+  }
+
+  function show(doc) {
+    var f = doc && doc.fields;
+    if (!f || typeof f !== "object") return fallback();
+    var name = cleanName(str(f, "name"));
+    var total = int(f, "total");
+    var bands = f.bands && f.bands.arrayValue && Array.isArray(f.bands.arrayValue.values) ? f.bands.arrayValue.values : null;
+    var exp = f.expiresAt && f.expiresAt.timestampValue ? Date.parse(f.expiresAt.timestampValue) : NaN;
+    if (!name || total === null || total < 0 || total > 1000 || !bands || bands.length !== 5) return fallback();
+    if (!isNaN(exp) && exp <= Date.now()) return fallback();
+    var b = bands.map(function (v) { var n = v && v.integerValue !== undefined ? Number(v.integerValue) : NaN; return n === 0 || n === 1 || n === 2 ? n : -1; });
+    if (b.indexOf(-1) >= 0) return fallback();
+    var kind = KINDS[str(f, "kind")];
+
+    $("eyebrow").textContent = kind ? "Live duel · " + kind[0] : "Live duel";
+    // A full thousand is written as the app writes it: "1,000".
+    var shown = total.toLocaleString("en-US");
+    $("title1").textContent = name + " scored " + shown + ".";
+    $("body").textContent = (kind ? kind[1] : "The same five places, whenever you like. Pin each one on the map, then see how you did against ") + name + ".";
+    $("them-name").textContent = name;
+    $("them-total").textContent = shown;
+    var cells = $("them-blocks").children;
+    for (var j = 0; j < 5; j++) cells[j].className = "b" + b[j];
+    card.setAttribute("aria-label", name + " scored " + shown + ". You have not played yet.");
+    card.removeAttribute("aria-hidden");
+    card.classList.remove("pending");
+    document.title = name + " scored " + shown + " · Point B";
+  }
+
+  var deadline = Date.now() + 4000;
+  function get(url) {
+    var left = deadline - Date.now();
+    if (left <= 0) return Promise.reject(new Error("timeout"));
+    var ctl = typeof AbortController === "function" ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); }, left);
+    return fetch(url, { signal: ctl ? ctl.signal : undefined, credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" })
+      .then(function (r) { clearTimeout(t); return r; }, function (e) { clearTimeout(t); throw e; });
+  }
+  var url = FIRESTORE + code;
+  get(url + "?key=" + API_KEY)
+    .then(function (r) { if (r.status === 404) return r; if (!r.ok) throw new Error("http " + r.status); return r; })
+    .catch(function () { return get(url); })
+    .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+    .then(show)
+    .catch(fallback);
+})();
+</script>
+</body>
+</html>

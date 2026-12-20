@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You’re invited · Point B</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Five places a day, the same five for everyone.">
+<meta name="theme-color" content="#FBF5E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1614" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Point B">
+<meta property="og:title" content="You’re invited to Point B">
+<meta property="og:description" content="Five places a day, the same five for everyone.">
+<meta property="og:image" content="https://robthomasapps.github.io/point-b/assets/point-b-icon-1024.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="The Point B app icon">
+<link rel="icon" href="/point-b/assets/point-b-icon-1024.png">
+<link rel="apple-touch-icon" href="/point-b/assets/point-b-icon-1024.png">
+<link rel="preload" href="/point-b/assets/Besley-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/point-b/assets/Jost-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"Besley";src:url("/point-b/assets/Besley-Variable.ttf") format("truetype");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Jost";src:url("/point-b/assets/Jost-Variable.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
+:root{
+  color-scheme:light dark;
+  --paper:#FBF5E8;--ink:#172421;--card:#FBF7F0;--border-card:#D8CBB3;--border-chip:#C9BB9F;
+  --text-soft:#4C5250;--text-muted:#6A655B;--teal:#1D6B73;--tangerine-text:#A9471A;
+  --olive:#6E7F2F;--mustard:#F6BF36;--tangerine:#D9652B;--on-mustard:#172421;--ivory:#FBF5E8;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#0D1614;--ink:#F4EDDD;--card:#18241F;--border-card:#33433D;--border-chip:#485850;
+  --text-soft:#CBC4B4;--text-muted:#9F998C;--teal:#63B5B8;--tangerine-text:#F2A27A;
+  --olive:#98AA4C;--tangerine:#EC8A52;
+}}
+*{box-sizing:border-box}
+html{background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Jost",-apple-system,"Helvetica Neue",sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
+/* The app's own paper speckle (data-pipeline/paper-grain.mjs), laid over everything as the app lays it: by day it darkens the paper, by night a pale one is added. */
+body::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;background:url("/point-b/assets/paper-grain.png") 0 0/240px 240px;opacity:.45;mix-blend-mode:multiply}
+@media (prefers-color-scheme:dark){body::after{background-image:url("/point-b/assets/paper-grain-night.png");opacity:.5;mix-blend-mode:plus-lighter}}
+main{max-width:440px;margin:0 auto;padding:40px 20px 64px}
+.logo{display:inline-block;line-height:0}
+.logo img{display:block;height:34px;width:auto}
+@media (prefers-color-scheme:dark){.logo{background:var(--ivory);padding:10px 13px;border-radius:19px}}
+.label{margin:0;font:600 11px/1.3 "Jost",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted)}
+.eyebrow{margin-top:32px}
+h1{margin:16px 0 0;font:400 36px/1.2 "Besley",Georgia,serif;font-style:normal;letter-spacing:0;overflow-wrap:anywhere}
+h1 span{display:block}
+.body{max-width:352px;margin:12px 0 0;font-size:15px;line-height:1.42;color:var(--text-soft);overflow-wrap:anywhere}
+.button{margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:8px;height:60px;padding:0 7px 0 24px;border-radius:30px;background:var(--mustard);color:var(--on-mustard);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.button:active{transform:scale(.98)}
+.button:focus-visible,.open:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.button .t{display:block;font:600 17px/1.2 "Jost",sans-serif}
+.button .s{display:block;margin-top:2px;font:400 12px/1.2 "Jost",sans-serif;color:rgba(23,36,33,.74)}
+.puck{flex:none;width:46px;height:46px;border-radius:50%;background:var(--on-mustard);display:grid;place-items:center}
+.puck svg{width:20px;height:20px}
+.code-label{margin-top:34px}
+.code{margin:6px 0 0;font:400 44px/1.15 "Besley",Georgia,serif;letter-spacing:.16em;color:var(--ink);white-space:nowrap}
+.code-note{margin:11px 0 0;font-size:14px;line-height:1.42;color:var(--text-soft)}
+.already{margin:19px 0 0;font-size:14px;line-height:1.42;color:var(--text-soft)}
+.already .q{margin-right:12px}
+.open{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;white-space:nowrap}
+@media (min-width:600px){main{padding-top:72px}}
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="/point-b/"><img src="/point-b/assets/point-b-horizontal.png" alt="Point B" width="120" height="34"></a>
+
+  <p class="label eyebrow">Point B · an invite</p>
+  <h1><span>You’re invited.</span><span>Come and play.</span></h1>
+  <p class="body">Five places a day, the same five for everyone. Scores stay hidden until you have played.</p>
+
+  <a class="button" href="https://apps.apple.com/app/id6848500197">
+    <span><span class="t">Get Point B</span><span class="s">Free on the App Store</span></span>
+    <span class="puck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#F6BF36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+
+  <section id="code-section" hidden>
+    <p class="label code-label">Then type this code in the app</p>
+    <p class="code" id="code" role="text"></p>
+    <p class="code-note">In the app, tap Us, then “Have a code?” Your invite is waiting behind it.</p>
+    <p class="already"><span class="q">Already have Point B?</span> <a class="open" id="open" href="pointb://">Open the invite</a></p>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  var code = "";
+  var raw = (location.search || "").replace(/^\?/, "").toUpperCase();
+  for (var i = 0; i < raw.length && code.length < 6; i++) if (ALPHABET.indexOf(raw[i]) >= 0) code += raw[i];
+  if (code.length < 6) return;
+  var el = document.getElementById("code");
+  el.textContent = code;
+  el.setAttribute("aria-label", "Code: " + code.split("").join(" "));
+  document.getElementById("open").href = "pointb://join/" + code;
+  document.getElementById("code-section").hidden = false;
+})();
+</script>
+</body>
+</html>
