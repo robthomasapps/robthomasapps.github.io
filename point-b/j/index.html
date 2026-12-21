@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Point B">
 <meta property="og:title" content="You’re invited to Point B">
-<meta property="og:description" content="Five places a day, the same five for everyone.">
+<meta property="og:description" content="Five places a day, the same five for all of us. Who knows the world best?">
 <meta property="og:image" content="https://robthomasapps.github.io/point-b/assets/point-b-icon-1024.png">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="1024">
@@ -56,7 +56,9 @@ h1 span{display:block}
 .button .s{display:block;margin-top:2px;font:400 12px/1.2 "Jost",sans-serif;color:rgba(23,36,33,.74)}
 .puck{flex:none;width:46px;height:46px;border-radius:50%;background:var(--on-mustard);display:grid;place-items:center}
 .puck svg{width:20px;height:20px}
-.code-label{margin-top:34px}
+.next{max-width:352px;margin:30px 0 0;font-size:17px;line-height:1.4;font-weight:500;color:var(--ink)}
+.next + .code-note{margin-top:8px}
+.code-label{margin-top:30px}
 .code{margin:6px 0 0;font:400 44px/1.15 "Besley",Georgia,serif;letter-spacing:.16em;color:var(--ink);white-space:nowrap}
 .code-note{margin:11px 0 0;font-size:14px;line-height:1.42;color:var(--text-soft)}
 .already{margin:19px 0 0;font-size:14px;line-height:1.42;color:var(--text-soft)}
@@ -71,17 +73,19 @@ h1 span{display:block}
 
   <p class="label eyebrow">Point B · an invite</p>
   <h1><span>You’re invited.</span><span>Come and play.</span></h1>
-  <p class="body">Five places a day, the same five for everyone. Scores stay hidden until you have played.</p>
+  <p class="body">Five places a day, the same five for all of us. Who knows the world best?</p>
 
-  <a class="button" href="https://apps.apple.com/app/id6848500197">
+  <a class="button" id="get" href="https://apps.apple.com/app/id6848500197">
     <span><span class="t">Get Point B</span><span class="s">Free on the App Store</span></span>
     <span class="puck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#F6BF36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
   </a>
 
   <section id="code-section" hidden>
-    <p class="label code-label">Then type this code in the app</p>
+    <p class="next">Once it’s installed, open Point B, sign in and tap Paste.</p>
+    <p class="code-note">Or tap your invite link again.</p>
+    <p class="label code-label">Or type this code</p>
     <p class="code" id="code" role="text"></p>
-    <p class="code-note">In the app, tap Us, then “Have a code?” Your invite is waiting behind it.</p>
+    <p class="code-note">In the app, tap Us, then “Have a code?”</p>
     <p class="already"><span class="q">Already have Point B?</span> <a class="open" id="open" href="pointb://">Open the invite</a></p>
   </section>
 </main>
@@ -98,6 +102,34 @@ h1 span{display:block}
   el.setAttribute("aria-label", "Code: " + code.split("").join(" "));
   document.getElementById("open").href = "pointb://join/" + code;
   document.getElementById("code-section").hidden = false;
+
+  // The App Store cannot hand the invite on to the app it installs. So the invite's link is copied here, in the tap
+  // that leads there (the one moment a page may copy), and Paste in the app picks it up. The tap then goes on to the
+  // App Store as any link does.
+  var link = "https://robthomasapps.github.io/point-b/j/?" + code;
+  function copyTheOldWay() {
+    try {
+      var area = document.createElement("textarea");
+      area.value = link;
+      area.setAttribute("readonly", "");
+      area.setAttribute("aria-hidden", "true");
+      area.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px";
+      document.body.appendChild(area);
+      area.select();
+      area.setSelectionRange(0, link.length);
+      document.execCommand("copy");
+      document.body.removeChild(area);
+    } catch (e) {}
+  }
+  document.getElementById("get").addEventListener("click", function () {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).catch(copyTheOldWay);
+        return;
+      }
+    } catch (e) {}
+    copyTheOldWay();
+  });
 })();
 </script>
 </body>
