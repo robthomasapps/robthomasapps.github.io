@@ -1,0 +1,191 @@
+/* Tokens, type and buttons are the live Point B pages' own (/point-b/j/ and /point-b/d/); the colours are
+   PointB/DesignSystem/Palette.swift's. The round's own screens follow the app's (PointB/Today/PlayOverlay.swift). */
+@font-face{font-family:"Besley";src:url("/point-b/assets/Besley-Variable.ttf") format("truetype");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Jost";src:url("/point-b/assets/Jost-Variable.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
+:root{
+  color-scheme:light dark;
+  --paper:#FBF5E8;--ink:#172421;--card:#FBF7F0;--border-card:#D8CBB3;--border-chip:#C9BB9F;
+  --text-soft:#4C5250;--text-muted:#6A655B;--teal:#1D6B73;--tangerine-text:#A9471A;
+  --olive:#6E7F2F;--mustard:#F6BF36;--tangerine:#D9652B;--on-mustard:#172421;--ivory:#FBF5E8;
+  --glass:rgba(251,245,232,.78);--track:#E3D8C3;
+  --grain:url("/point-b/assets/paper-grain.png");--grain-o:.45;--grain-blend:multiply;
+  --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#0D1614;--ink:#F4EDDD;--card:#18241F;--border-card:#33433D;--border-chip:#485850;
+  --text-soft:#CBC4B4;--text-muted:#9F998C;--teal:#63B5B8;--tangerine-text:#F2A27A;
+  --olive:#98AA4C;--tangerine:#EC8A52;
+  --glass:rgba(13,22,20,.74);--track:#2A3833;
+  --grain:url("/point-b/assets/paper-grain-night.png");--grain-o:.5;--grain-blend:plus-lighter;
+}}
+*{box-sizing:border-box}
+html{background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Jost",-apple-system,"Helvetica Neue",sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+
+/* The app's own paper speckle, laid over paper surfaces as the live pages lay it. */
+.page,.paper{position:relative}
+.page::after,.paper::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;background:var(--grain) 0 0/240px 240px;opacity:var(--grain-o);mix-blend-mode:var(--grain-blend)}
+
+.screen{display:none}
+body[data-screen="landing"] #landing,body[data-screen="result"] #result{display:block}
+body[data-screen="round"] #round{display:block}
+body[data-screen="round"]{overflow:hidden;overscroll-behavior:none}
+
+/* ---------- Paper pages (landing, result) ---------- */
+.page{min-height:100vh;min-height:100dvh}
+main{max-width:440px;margin:0 auto;padding:calc(40px + var(--safe-top)) 20px calc(56px + var(--safe-bottom))}
+.logo{display:inline-block;line-height:0}
+.logo img{display:block;height:34px;width:auto}
+@media (prefers-color-scheme:dark){.logo{background:var(--ivory);padding:10px 13px;border-radius:19px}}
+.label{margin:0;font:600 11px/1.3 "Jost",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted)}
+.eyebrow{margin-top:32px}
+h1{margin:16px 0 0;font:400 36px/1.2 "Besley",Georgia,serif;font-style:normal;letter-spacing:0;overflow-wrap:anywhere}
+h1 span{display:block}
+h1.pending{visibility:hidden}
+.body{max-width:352px;margin:12px 0 0;font-size:15px;line-height:1.42;color:var(--text-soft);overflow-wrap:anywhere}
+.button{margin-top:26px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;height:60px;padding:0 7px 0 24px;border:0;border-radius:30px;background:var(--mustard);color:var(--on-mustard);text-align:left;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.button:active{transform:scale(.98)}
+.button:focus-visible,.open:focus-visible,.pill:focus-visible,.zoom button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.button .t{display:block;font:600 17px/1.2 "Jost",sans-serif}
+.button .s{display:block;margin-top:2px;font:400 12px/1.2 "Jost",sans-serif;color:rgba(23,36,33,.74)}
+.puck{flex:none;width:46px;height:46px;border-radius:50%;background:var(--on-mustard);display:grid;place-items:center}
+.puck svg{width:20px;height:20px}
+.button[disabled]{background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--text-muted);border:1.5px solid var(--border-chip);cursor:default}
+.button[disabled] .s{color:var(--text-muted)}
+.button[disabled] .puck{background:var(--border-chip)}
+.button[disabled] .puck svg{stroke:var(--paper)}
+.button[disabled]:active{transform:none}
+.already{margin:19px 0 0;font-size:14px;line-height:1.42;color:var(--text-soft)}
+.already .q{margin-right:12px}
+.open{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;white-space:nowrap}
+.trouble{margin:16px 0 0;font:500 14px/1.42 "Jost",sans-serif;color:var(--ink)}
+
+.card{margin-top:18px;background:var(--card);border:1.5px solid var(--border-card);border-radius:26px;padding:24px 20px 23px;display:grid;grid-template-columns:fit-content(calc(100% - 116px)) auto;justify-content:start;column-gap:10px;row-gap:14px;align-items:center}
+.row{display:contents}
+.who{min-width:92px;overflow:hidden;display:flex;gap:.28em;font:600 16px/1.2 "Jost",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.who.them{color:var(--tangerine-text)}.who.you{color:var(--teal)}
+.blocks{display:flex;gap:4px;flex:none}
+.blocks i{display:block;width:18px;height:18px;border-radius:4px}
+.blocks.empty i{border:1.5px solid var(--border-chip)}
+.b2{background:var(--olive)}.b1{background:var(--mustard)}.b0{background:var(--tangerine)}
+
+/* Result */
+.total{margin-top:18px;background:var(--card);border:1.5px solid var(--border-card);border-radius:26px;padding:18px 20px 20px;display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:12px}
+.total-n{margin:0;display:flex;align-items:baseline;gap:10px}
+.total-n b{font:400 56px/1 "Besley",Georgia,serif;color:var(--teal);font-variant-numeric:lining-nums}
+.total-n span{font-size:15px;color:var(--text-muted)}
+.blocks.big{gap:5px;padding-bottom:7px}
+.blocks.big i{width:22px;height:22px;border-radius:5px}
+.total-vs{grid-column:1/-1;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--border-card);font-size:14px;line-height:1.4;color:var(--text-soft)}
+#result h1{margin-top:26px;font-size:32px;text-wrap:balance}
+.after{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.pill{flex:none;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border:1.5px solid var(--ink);border-radius:24px;background:transparent;font:600 15px/1 "Jost",sans-serif;cursor:pointer}
+.pill svg{width:19px;height:19px}
+.pill:active{transform:scale(.98)}
+.next-round{margin:0;text-align:right;font-size:12px;line-height:1.3;color:var(--text-muted)}
+.next-round span,.next-round b{display:block}
+.next-round b{margin-top:2px;font:600 16px/1.2 "Jost",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.next-round b a{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.after.stack{flex-direction:column;align-items:stretch;gap:14px}
+.after.stack .button{margin-top:10px}
+.after.stack .next-round{text-align:left}
+.rows-label{margin-top:40px}
+.rows{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--border-card)}
+.rows li{display:grid;grid-template-columns:1fr 76px 40px;align-items:center;column-gap:14px;padding:11px 0 12px;border-bottom:1px solid var(--border-card)}
+.rows .pn{display:block;font:500 17px/1.25 "Jost",sans-serif}
+.rows .pc{display:block;margin-top:1px;font-size:13px;line-height:1.3;color:var(--text-muted)}
+.rows .bar{height:6px;border-radius:3px;background:var(--track);overflow:hidden}
+.rows .bar i{display:block;height:100%;border-radius:3px;background:var(--teal)}
+.rows .sc{text-align:right;font:600 16px/1 "Jost",sans-serif;color:var(--teal);font-variant-numeric:tabular-nums}
+
+/* ---------- The round ---------- */
+#round{position:fixed;inset:0;background:var(--paper);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+/* By night the paper round the globe carries the pale speckle; by day the map's own grain (below) covers it. */
+@media (prefers-color-scheme:dark){#round::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--grain) 0 0/240px 240px;opacity:var(--grain-o);mix-blend-mode:var(--grain-blend)}}
+#map,#apple,#over,#touch{position:absolute;inset:0}
+#over{pointer-events:none;overflow:hidden}
+#touch{touch-action:none;cursor:crosshair;outline:none}
+/* A map and what is drawn on it keep their day colours whatever the light, as in the app. */
+.map-grain{position:absolute;inset:0;background:url("/point-b/assets/paper-grain.png") 0 0/240px 240px;mix-blend-mode:multiply;opacity:.36}
+/* Stacked as the app stacks them (RevealOverlay): the line, the distance, the true place, its name, the pin. */
+#line{position:absolute;inset:0;display:block;z-index:1}
+.km-chip{z-index:2}.answer{z-index:3}.place-name{z-index:4}.pin{z-index:5}
+#line path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#line-under{stroke:rgba(251,247,240,.7);stroke-width:4.5}
+#line-ink{stroke:#172421;stroke-width:2;stroke-dasharray:2 6}
+.pin{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;will-change:transform}
+.pin.small{width:30px;height:30px;margin:-15px 0 0 -15px}
+.pin svg{display:block;width:100%;height:100%;transition:transform .17s cubic-bezier(.2,.9,.25,1)}
+.pin.lifted svg{transform:translateY(-6px)}
+.answer{position:absolute;left:0;top:0;width:27px;height:27px;margin:-13.5px 0 0 -13.5px;border-radius:50%;background:#FBF7F0;display:grid;place-items:center}
+.answer i{width:24px;height:24px;border-radius:50%;background:#172421;display:grid;place-items:center}
+.answer i::after{content:"";width:10px;height:10px;border-radius:50%;background:#F6BF36}
+.place-name{position:absolute;left:0;top:0;padding:6px 14px 8px;border-radius:18px;background:#172421;color:#FBF5E8;font:400 18px/1.2 "Besley",Georgia,serif;white-space:nowrap}
+.km-chip{position:absolute;left:0;top:0;padding:4px 10px 5px;border-radius:14px;background:#FBF7F0;border:1.5px solid #172421;color:#172421;font:600 13px/1.2 "Jost",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1.5px solid var(--ink)}
+.topbar{position:absolute;left:14px;right:14px;top:calc(12px + var(--safe-top));height:44px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;pointer-events:none}
+.mark{justify-self:start;width:44px;height:44px;border-radius:50%;background:var(--ivory);display:grid;place-items:center}
+.mark img{display:block;width:40px;height:40px;border-radius:50%}
+.dots{list-style:none;margin:0;padding:0;display:flex;gap:11px}
+.dots li{width:13px;height:13px;border-radius:50%;border:1.5px solid #172421;background:rgba(251,245,232,.55);box-shadow:0 0 0 1.5px rgba(251,245,232,.9)}
+.dots li.done{background:#172421}
+.dots li.on{background:var(--mustard)}
+.pts{justify-self:end;height:44px;padding:0 16px;border-radius:22px;display:flex;align-items:baseline;gap:6px;line-height:41px}
+.pts b{font:600 17px/41px "Jost",sans-serif;font-variant-numeric:tabular-nums}
+.pts span{font:600 10px/41px "Jost",sans-serif;letter-spacing:.14em;color:var(--text-muted)}
+.qcard{position:absolute;left:14px;right:14px;top:calc(68px + var(--safe-top));background:var(--card);border:1.5px solid var(--ink);border-radius:22px;padding:15px 18px 13px;pointer-events:none}
+.q-name{margin:9px 0 0;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px;font:400 34px/1.15 "Besley",Georgia,serif;overflow-wrap:anywhere}
+.q-country{font:400 15px/1.2 "Jost",sans-serif;color:var(--text-muted)}
+.q-max{margin:2px 0 0;text-align:right;font-size:12px;line-height:1.2;color:var(--text-muted)}
+.zoom{position:absolute;right:14px;bottom:calc(170px + var(--safe-bottom));width:48px;border-radius:24px;display:flex;flex-direction:column;overflow:hidden}
+.zoom button{width:100%;height:50px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.zoom button+button{border-top:1.5px solid var(--ink)}
+.zoom svg{width:20px;height:20px}
+.zoom button:active{background:rgba(127,127,127,.18)}
+.foot{position:absolute;left:14px;right:14px;bottom:calc(14px + var(--safe-bottom));display:flex;flex-direction:column;align-items:stretch;pointer-events:none}
+.foot>*{pointer-events:auto}
+.hint{margin:0;padding:8px 10px;border-width:1px;border-color:var(--border-chip);border-radius:18px;text-align:center;font-size:13px;line-height:1.3;color:var(--ink);text-wrap:balance;pointer-events:none}
+.foot .button{margin-top:10px}
+
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:78%;overflow:auto;background:var(--paper);border-top:1.5px solid var(--ink);border-radius:28px 28px 0 0;padding:22px 20px calc(18px + var(--safe-bottom));animation:rise .28s cubic-bezier(.2,.9,.25,1)}
+@keyframes rise{from{transform:translateY(40%);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sheet,.share{animation:none!important}.pin svg{transition:none}}
+.sheet>*{max-width:400px;margin-left:auto;margin-right:auto}
+.r-top{margin-top:8px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.r-score{margin:0;display:flex;align-items:baseline;gap:10px}
+.r-score b{font:400 56px/1 "Besley",Georgia,serif;color:var(--teal);font-variant-numeric:lining-nums}
+.r-score b.low{color:var(--tangerine-text)}
+.r-score span{font-size:15px;color:var(--text-muted)}
+.r-km{margin:0 0 5px;text-align:right}
+.r-km b{display:block;font:600 17px/1.2 "Jost",sans-serif;font-variant-numeric:tabular-nums}
+.r-km span{display:block;margin-top:2px;font-size:13px;line-height:1.3;color:var(--text-muted)}
+.where{margin-top:14px}
+.where-line{margin:3px 0 0;font:400 15px/1.4 "Jost",sans-serif;color:var(--text-soft)}
+/* Only the line to remember sits beside the mustard rule, so it stands apart (Rob, 28 December 2026). */
+.learn{margin-top:13px;padding:1px 0 2px 14px;border-left:3px solid var(--mustard)}
+.learn-line{margin:3px 0 0;font:500 15px/1.4 "Jost",sans-serif}
+.sheet .button{margin-top:18px}
+.map-trouble{position:absolute;left:20px;right:20px;top:38%;padding:20px;background:var(--card);border:1.5px solid var(--ink);border-radius:22px;font:500 15px/1.42 "Jost",sans-serif;text-align:center}
+
+/* ---------- Share ---------- */
+.veil{position:fixed;inset:0;z-index:20;background:rgba(13,22,20,.5);display:flex;align-items:flex-end;justify-content:center}
+.share{width:100%;max-width:480px;max-height:100%;overflow:auto;background:var(--paper);border-top:1.5px solid var(--ink);border-radius:28px 28px 0 0;padding:24px 20px calc(20px + var(--safe-bottom));animation:rise .28s cubic-bezier(.2,.9,.25,1)}
+.share h2{margin:10px 0 0;font:400 28px/1.2 "Besley",Georgia,serif}
+/* The card is the picture that is sent: a paper card whatever the light, as the app's share cards are. */
+.scard{position:relative;z-index:6;display:block;width:100%;height:auto;margin-top:16px}
+.share-link{margin:14px 0 0;display:flex;flex-direction:column;gap:2px}
+.share-link span{font-size:12px;color:var(--text-muted)}
+.share-link b{font:600 15px/1.3 "Jost",sans-serif}
+.share-note{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--text-soft)}
+.share-actions{margin-top:18px;display:flex;align-items:center;gap:12px}
+.share-actions .pill{height:60px;border-radius:30px;padding:0 22px}
+.share-actions .button{margin-top:0;flex:1}
+
+@media (min-width:600px){
+  main{padding-top:72px}
+  .qcard,.foot{left:50%;right:auto;width:412px;margin-left:-206px}
+  .sheet{left:50%;right:auto;width:480px;margin-left:-240px;border:1.5px solid var(--ink);border-bottom:0}
+}
