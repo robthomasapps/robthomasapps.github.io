@@ -2,164 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Today’s five places · Point B</title>
 <meta name="description" content="Drop a pin on the map for five places. See how close you got. A new round every day.">
-<meta name="theme-color" content="#FBF5E8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0D1614" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Point B">
 <meta property="og:title" content="Today’s five places · Point B">
 <meta property="og:description" content="Drop a pin for each one and see how close you get. A thousand points to play for.">
-<meta property="og:image" content="https://robthomasapps.github.io/point-b/assets/point-b-icon-1024.png">
+<meta property="og:image" content="https://playpointb.com/assets/point-b-icon-1024.png">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="1024">
 <meta property="og:image:alt" content="The Point B app icon">
-<link rel="icon" href="/point-b/assets/point-b-icon-1024.png">
-<link rel="apple-touch-icon" href="/point-b/assets/point-b-icon-1024.png">
-<link rel="preload" href="/point-b/assets/Besley-Variable.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="/point-b/assets/Jost-Variable.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preconnect" href="https://firestore.googleapis.com">
-<link rel="stylesheet" href="play.css">
+<link rel="canonical" href="https://playpointb.com/">
+<script>location.replace('https://playpointb.com/' + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://playpointb.com/"></noscript>
 </head>
-<body data-screen="landing">
-
-<!-- 1. The link opens here -->
-<section class="page screen" id="landing" aria-labelledby="landing-title">
-  <main>
-    <a class="logo" href="/point-b/"><img src="/point-b/assets/point-b-horizontal.png" alt="Point B" width="120" height="34"></a>
-    <p class="label eyebrow" id="landing-eyebrow">Today’s round</p>
-    <h1 id="landing-title" class="pending"><span id="landing-l1">Where on Earth</span><span id="landing-l2">is it?</span></h1>
-    <p class="body" id="landing-body">Drop a pin. See how close you got. Five places today, a thousand points to play for.</p>
-
-    <div class="card" id="friend-card" hidden role="img" aria-label="">
-      <div class="row"><span class="who them"><span class="n">A friend</span><span id="friend-total"></span></span><span class="blocks" id="friend-blocks"><i></i><i></i><i></i><i></i><i></i></span></div>
-      <div class="row"><span class="who you"><span class="n">You</span></span><span class="blocks empty"><i></i><i></i><i></i><i></i><i></i></span></div>
-    </div>
-
-    <button class="button" id="play" type="button" disabled>
-      <span><span class="t" id="play-t">Play today’s round</span><span class="s" id="play-s">No download, no sign-in</span></span>
-      <span class="puck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#F6BF36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    </button>
-    <p class="trouble" id="trouble" role="alert" hidden></p>
-    <p class="already" id="already"><span class="q">Already have Point B?</span> <a class="open" id="open-app" href="pointb://">Open the app</a></p>
-    <noscript><p class="trouble">This page needs JavaScript to draw the map.</p></noscript>
-  </main>
-</section>
-
-<!-- 2. The round: one globe for the five places and their answers -->
-<section class="screen" id="round" aria-label="Today’s round">
-  <div id="map"><div id="apple"></div></div>
-  <div id="over" aria-hidden="true">
-    <div class="map-grain" id="map-grain"></div>
-    <svg id="line" width="100%" height="100%"><path id="line-under"/><path id="line-ink"/></svg>
-    <div class="answer" id="answer" hidden><i></i></div>
-    <div class="pin" id="pin" hidden></div>
-    <div class="place-name" id="place-name" hidden></div>
-    <div class="km-chip" id="km-chip" hidden></div>
-  </div>
-  <div id="touch" role="application" aria-label="Map. Tap to drop your pin, drag to turn the globe, pinch to zoom."></div>
-
-  <div class="topbar">
-    <span class="mark"><img src="/point-b/assets/point-b-globe.png" alt="Point B" width="40" height="40"></span>
-    <ol class="dots" id="dots" aria-label="Place 1 of 5"><li></li><li></li><li></li><li></li><li></li></ol>
-    <span class="pts glass"><b id="pts">0</b><span>PTS</span></span>
-  </div>
-
-  <div class="qcard paper" id="qcard">
-    <p class="label" id="q-label">Place 1 of 5 · City</p>
-    <p class="q-name"><span id="q-name"></span><span class="q-country" id="q-country"></span></p>
-    <p class="q-max">200 max</p>
-  </div>
-
-  <div class="zoom glass" id="zoom">
-    <button type="button" id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-    <button type="button" id="zout" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
-  </div>
-
-  <div class="foot" id="foot">
-    <p class="hint glass" id="hint" role="status">Tap the map to drop your pin.</p>
-    <button class="button" id="confirm" type="button" disabled>
-      <span><span class="t">Confirm guess</span></span>
-      <span class="puck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#F6BF36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    </button>
-  </div>
-
-  <div class="sheet paper" id="sheet" hidden>
-    <p class="label" id="r-label"></p>
-    <div class="r-top">
-      <p class="r-score"><b id="r-score">0</b><span>/ 200</span></p>
-      <p class="r-km"><b id="r-km"></b><span id="r-dir"></span></p>
-    </div>
-    <div class="where" id="r-where-block">
-      <p class="label">Where it is</p>
-      <p class="where-line" id="r-where"></p>
-    </div>
-    <div class="learn" id="r-rem-block">
-      <p class="label" id="r-rem-label">Remember</p>
-      <p class="learn-line" id="r-rem"></p>
-    </div>
-    <button class="button" id="next" type="button">
-      <span><span class="t" id="next-t">Next place</span></span>
-      <span class="puck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#F6BF36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    </button>
-  </div>
-
-  <div class="map-trouble paper" id="map-trouble" role="alert" hidden></div>
-</section>
-
-<!-- 3. The score, then the invitation into the app -->
-<section class="page screen" id="result" aria-labelledby="result-title">
-  <main>
-    <a class="logo" href="/point-b/"><img src="/point-b/assets/point-b-horizontal.png" alt="Point B" width="120" height="34"></a>
-    <p class="label eyebrow" id="result-eyebrow"></p>
-
-    <div class="total">
-      <p class="total-n"><b id="total">0</b><span>of 1,000</span></p>
-      <span class="blocks big" id="total-blocks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-      <p class="total-vs" id="total-vs" hidden></p>
-    </div>
-
-    <h1 id="result-title"></h1>
-    <p class="body" id="res-body"></p>
-
-    <a class="button" id="get" href="https://apps.apple.com/app/id6848500197">
-      <span><span class="t">Get Point B</span><span class="s">Free on the App Store</span></span>
-      <span class="puck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#F6BF36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    </a>
-
-    <div class="after" id="after">
-      <button class="pill" id="share" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M6 11.5v7.2c0 .7.6 1.3 1.3 1.3h9.4c.7 0 1.3-.6 1.3-1.3v-7.2"/></svg>Share your score</button>
-      <button class="button" id="share-main" type="button" hidden>
-        <span><span class="t">Share your score</span><span class="s" id="share-main-s">A picture and a link to today’s round</span></span>
-        <span class="puck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#F6BF36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </button>
-      <p class="next-round"><span id="countdown-label">Next round in</span><b id="countdown"></b></p>
-    </div>
-
-    <p class="label rows-label">Place by place</p>
-    <ol class="rows" id="rows"></ol>
-  </main>
-</section>
-
-<!-- What "Share your score" sends -->
-<div class="veil" id="veil" hidden>
-  <div class="share paper" role="dialog" aria-modal="true" aria-labelledby="share-title">
-    <p class="label">Spoiler-free</p>
-    <h2 id="share-title">Share your score</h2>
-    <canvas class="scard" id="scard" width="1080" height="460" role="img" aria-label=""></canvas>
-    <p class="share-link" id="share-link"><span>Sent with it</span><b>A link to today’s round</b></p>
-    <p class="share-note" id="share-note">No place names, so it never spoils the round. A friend who taps the link sees your score and plays the same five.</p>
-    <div class="share-actions">
-      <button class="pill" id="share-close" type="button">Close</button>
-      <button class="button" id="share-send" type="button">
-        <span><span class="t" id="share-t">Send to a chat</span><span class="s" id="share-s" role="status">Opens the share sheet</span></span>
-        <span class="puck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#F6BF36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </button>
-    </div>
-  </div>
-</div>
-
-<script type="module" src="play.js"></script>
+<body>
+<p><a href="https://playpointb.com/">Point B’s daily round is now at playpointb.com</a></p>
 </body>
 </html>
